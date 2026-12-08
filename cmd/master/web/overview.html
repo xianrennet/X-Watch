@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Watch · 智能探测与运维洞察</title>
+<script>/* 主题预应用：默认深色；light 时显式切换，避免闪烁 */try{const t=localStorage.getItem('xs_theme');if(t==='light')document.documentElement.dataset.theme='light';else if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<script>window.XW_VERSION='{{VERSION}}';</script>
+<link rel="stylesheet" href="/common.css">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGNpcmNsZSBjeD0nMTYnIGN5PScxNicgcj0nMTUnIGZpbGw9JyMwYjE1MjYnLz48Y2lyY2xlIGN4PScxNicgY3k9JzE2JyByPScxMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuNicvPjxjaXJjbGUgY3g9JzE2JyBjeT0nMTYnIHI9JzYuMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuMScgb3BhY2l0eT0nLjYnLz48cGF0aCBkPSdNMTYgMTZWNGExMiAxMiAwIDAgMSAxMiAxMnonIGZpbGw9JyMyMmQzZWUnIGZpbGwtb3BhY2l0eT0nLjIyJy8+PGxpbmUgeDE9JzE2JyB5MT0nMTYnIHgyPScxNicgeTI9JzQnIHN0cm9rZT0nIzIyZDNlZScgc3Ryb2tlLXdpZHRoPScxLjYnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzEwLjUnIGN5PScxOS41JyByPScxLjknIGZpbGw9JyMyMmQzZWUnLz48L3N2Zz4=">
+</head>
+<body data-page="dash">
+<header><div class="hwrap">
+  <div class="brand" onclick="goDash()" title="返回监控总览" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goDash()}"><span class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6" opacity=".55"/><path d="M12 12V3a9 9 0 0 1 9 9z" fill="var(--cyan,#22d3ee)" fill-opacity=".2" stroke="none"/><path d="M12 12V3"/><circle cx="8" cy="14.6" r="1.4" fill="var(--cyan,#22d3ee)" stroke="none"/></svg></span><span class="brand-txt"><b>X-Watch</b><small>智能探测 · 运维洞察</small></span></div>
+  <nav id="nav">
+    <a href="/overview.html" data-page="dash" class="active" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="1.5"/></svg>监控总览</a>
+    <a href="/agents.html" data-page="agents"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="7" rx="2"/><rect x="2.5" y="13" width="19" height="7" rx="2"/><circle cx="6.5" cy="7.5" r="1.3"/><circle cx="6.5" cy="16.5" r="1.3"/></svg>节点状态</a>
+    <a href="/tasks.html" data-page="tasks"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7H21"/></svg>拨测任务</a>
+    <a href="/incidents.html" data-page="incidents"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><line x1="12" y1="10" x2="12" y2="14.5"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg>故障事件</a>
+    <a href="/alerts.html" data-page="alerts"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.2 2 6.2H4S6 14 6 9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>告警记录</a>
+    <a href="/screen.html" data-page="screen"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="14" rx="1.5"/><path d="M8 21h8M12 17.5V21"/><path d="M4 13l4-4 3 3 4-5 5 6"/></svg>大屏展示</a>
+    <a href="/logs.html" data-page="logs"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>系统日志</a>
+    <a href="/settings.html" data-page="settings"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg>监控设置</a>
+    <a href="/about.html" data-page="about"><svg viewBox="0 0 24 24"><path d="M12 2l8 3.5v6c0 5-3.4 9.3-8 10.5C7.4 20.8 4 16.5 4 11.5v-6L12 2z"/><path d="M8.5 12l2.5 2.6 4.5-5"/></svg>关于系统</a>
+  </nav>
+  <span class="muted mono" id="clock"></span>
+  <button class="btn sm themebtn" id="themeBtn" onclick="toggleTheme()" title="切换到夜间模式" aria-label="切换日间/夜间模式">
+    <svg id="icMoon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg id="icSun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></svg>
+  </button>
+  <button class="btn sm" onclick="logout()">退出</button>
+</div></header>
+<main>
+  <!-- 监控总览 -->
+<div id="tab-dash">
+    <div class="stats" id="stats"></div>
+    <div class="card"><h2>任务状态 <span class="muted" style="font-weight:400;font-size:11px">（心跳条=最近拨测结果，点击查看大图详情）</span>
+      <span id="dashBatchBar" style="display:none;float:right;margin-right:10px;align-items:center;gap:8px">
+        <span class="muted" style="font-size:11px">已选 <b id="dashCount" style="color:var(--bad)">0</b> 项</span>
+        <button class="btn sm" onclick="batchSetGroup('task')">批量设置标签</button>
+        <button class="btn sm danger" onclick="dashBatchDelete()">🗑 删除选中</button>
+        <button class="btn sm" onclick="dashClearSel()">取消</button>
+      </span>
+      </h2>
+      <div class="pg-filter" id="dashFilter"></div>
+      <table style="table-layout:fixed"><colgroup><col style="width:36px"><col style="width:250px"><col style="width:64px"><col style="width:78px"><col style="width:20%"><col style="width:56px"><col style="width:70px"><col style="width:240px"><col></colgroup><thead id="dashHead"><tr><th style="width:36px"><input type="checkbox" id="dashSelAll" onchange="selAll(this,'dashSel')"></th><th class="sortable" data-k="name" onclick="dashSort('name')">任务<span class="sarr"></span></th><th class="ctr sortable" data-k="group" onclick="dashSort('group')">标签<span class="sarr"></span></th><th class="ctr sortable" data-k="type" onclick="dashSort('type')">类型<span class="sarr"></span></th><th class="sortable" data-k="target" onclick="dashSort('target')">目标<span class="sarr"></span></th><th class="sortable" data-k="interval" onclick="dashSort('interval')">间隔<span class="sarr"></span></th><th class="ctr">状态</th><th>近30分钟趋势</th><th class="sortable" data-k="agents" onclick="dashSort('agents')">监测节点<span class="sarr"></span></th></tr></thead>
+      <tbody id="taskRows"><tr><td colspan="9" class="muted" style="text-align:center;padding:18px">正在加载任务状态…</td></tr></tbody></table>
+      <div class="pgbar" id="dashPager"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">X-Watch · © xianrennet@qq.com · <span id="footVer" class="js-ver"></span></footer>
+
+<!-- 任务弹窗 -->
+<div class="modal-mask" id="taskMask"><div class="modal">
+  <button class="modal-x" onclick="hide('taskMask')" title="关闭">✕ 关闭</button>
+  <h3 id="taskModalTitle">新建拨测任务</h3>
+  <div class="form-grid tform">
+    <div class="field f6"><label>任务名称</label><input id="tfName" placeholder="如：北京→上海线路质量"></div>
+    <div class="field f6"><label>标签（可选，用于筛选）</label><input id="tfGroup" placeholder="如：华东 / 生产环境" autocomplete="off" onfocus="tgOpen()" oninput="tgFilter()" onblur="tgBlur()"><div id="tfGroupList" class="tg-pop"></div></div>
+    <div class="field f6"><label>类型（拨测方式与地址族）</label>
+      <select id="tfType" onchange="tfTypeChanged()"><option value="ping">ICMP Ping (IPv4)</option><option value="ping6">ICMP Ping (IPv6)</option><option value="tcp">TCP 端口 (IPv4)</option><option value="tcp6">TCP 端口 (IPv6)</option><option value="http">HTTP(S) (IPv4)</option><option value="http6">HTTP(S) (IPv6)</option><option value="dns">DNS 解析 (IPv4)</option><option value="dns6">DNS 解析 (IPv6)</option></select>
+    </div>
+    <div class="field full">
+      <div class="lab-bar"><label>执行节点（发起拨测的监控节点，可多选）</label><div class="check-bar"><select class="grp-filter" id="tfSourcesFilter" onchange="filterTaskAgents('tfSources','tfSourcesFilter')" title="按标签筛选节点"><option value="">全部标签</option></select><button type="button" class="btn sm" onclick="toggleChecks('tfSources',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('tfSources',false)">全不选</button></div></div>
+      <div class="checks" id="tfSources"></div>
+      <p class="fhint" id="tfV6Hint" style="display:none"></p>
+    </div>
+    <div class="field full">
+      <div class="lab-bar"><label>拨测目标（勾选节点可多选，每个节点一条互拨任务；填写下方自定义地址时以地址为准，只创建一条任务）</label><div class="check-bar"><select class="grp-filter" id="tfTargetsFilter" onchange="filterTaskAgents('tfTargets','tfTargetsFilter')" title="按标签筛选节点"><option value="">全部标签</option></select><button type="button" class="btn sm" onclick="toggleChecks('tfTargets',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('tfTargets',false)">全不选</button></div></div>
+      <div class="checks" id="tfTargets"></div>
+    </div>
+    <div class="field"><label class="tgt-label">自定义目标(填写后忽略上方勾选的节点目标；大屏别名默认同地址)</label><div id="tfCustomTargets" class="tgt-list"></div></div>
+    <div class="field"><label>端口</label><input id="tfPort" type="number" placeholder="80"></div>
+    <div class="field"><label>HTTP 路径</label><input id="tfPath" placeholder="/healthz"><p class="fhint">留空表示根路径 /；需以 / 开头</p></div>
+    <div class="field"><label>期望响应关键字（可选）</label><input id="tfKeyword" placeholder="如 ok / healthy"><p class="fhint">响应正文包含任一关键字才算成功</p></div>
+    <div class="field"><label>SSL 证书剩余告警（天）</label><input id="tfSSL" type="number" placeholder="默认 30，0=不检测"><p class="fhint">默认取全局；仅 HTTPS 目标生效</p></div>
+    <div class="field"><label>指定 DNS 服务器（可选）</label><input id="tfDNS" placeholder="如 2400:3200::1，留空用系统 DNS"><p class="fhint" id="tfDNSHint">仅域名目标生效；DNS 解析 (IPv6) 请填写 IPv6 DNS 服务器</p></div>
+    <div class="field"><label>延迟阈值告警（ms，可选）</label><input id="tfLatency" type="number" placeholder="默认 3000，0=不检测"><p class="fhint">默认取全局；超过判定「延迟过高」</p></div>
+    <div class="field"><label>丢包率异常阈值（%）</label><input id="tfLoss" type="number" min="0" max="100" placeholder="默认 100，0=不判定"><p class="fhint">默认取全局；100 表示全部丢包才算失败</p></div>
+    <div class="field"><label>拨测间隔（秒，≥5）</label><input id="tfInterval" type="number" placeholder="默认 60"><p class="fhint">默认取全局；两次拨测的间隔，建议 10–300 秒</p></div>
+    <div class="field"><label>连续失败 N 次触发告警</label><input id="tfFail" type="number" value="3"><p class="fhint">连续 N 次失败才告警，防止网络抖动误报</p></div>
+    <div class="field"><label>连续成功 N 次判定恢复</label><input id="tfOk" type="number" value="2"><p class="fhint">告警后连续 N 次成功才发送恢复通知</p></div>
+    <div class="field full">
+      <div class="lab-bar"><label>告警推送渠道（可多选，未启用 / 未配置的渠道不可选）</label><div class="check-bar"><button type="button" class="btn sm" onclick="toggleChecks('tfChannels',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('tfChannels',false)">全不选</button></div></div>
+      <div class="checks" id="tfChannels"></div>
+      <p class="fhint">勾选后仅推送到所选渠道（仍需在监控设置中启用该渠道）；不选则不推送任何告警通知，故障仍会记录。</p>
+    </div>
+  </div>
+  <div class="task-foot">
+    <p class="muted" id="taskResult"></p>
+    <div class="actions">
+      <button class="btn" onclick="closeTaskModal()">取消</button>
+      <button class="btn primary" onclick="saveTask()">保存</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- 全网互拨弹窗 -->
+<div class="modal-mask" id="meshMask"><div class="modal">
+  <button class="modal-x" onclick="hide('meshMask')" title="关闭">✕ 关闭</button>
+  <h3>⚡ 一键全网互拨</h3>
+  <div class="form-grid mesh-grid">
+    <div class="field"><label>IP 版本（互拨地址族）</label>
+      <select id="mfIPVersion" onchange="mfIPVersionChanged()"><option value="">自动（双栈优先 IPv4）</option><option value="ipv4">仅 IPv4</option><option value="ipv6">仅 IPv6</option></select>
+      <p class="fhint">固定 ICMP Ping；「仅 IPv6」只显示支持 IPv6 的节点</p>
+      <p class="fhint" id="mfV6Hint" style="display:none"></p>
+    </div>
+    <div class="field"><label>拨测间隔（秒）</label><input id="mfInterval" type="number" value="60" min="5" max="3600"><p class="fhint">5-3600，默认跟随「监控默认参数」</p></div>
+    <div class="field"><label>连续失败 N 次告警</label><input id="mfFail" type="number" value="3"></div>
+    <div class="field"><label>连续成功 N 次恢复</label><input id="mfOk" type="number" value="2"></div>
+    <div class="field full">
+      <div class="lab-bar"><label>参与节点（至少选择 2 个，未选则不创建任务）</label><div class="check-bar"><button type="button" class="btn sm" onclick="toggleChecks('mfSources',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('mfSources',false)">全不选</button></div></div>
+      <div class="checks" id="mfSources"></div>
+    </div>
+    <div class="field full">
+      <div class="lab-bar"><label>告警推送渠道（可多选，未启用 / 未配置的渠道不可选）</label><div class="check-bar"><button type="button" class="btn sm" onclick="toggleChecks('mfChannels',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('mfChannels',false)">全不选</button></div></div>
+      <div class="checks" id="mfChannels"></div>
+      <p class="fhint">勾选后仅推送到所选渠道（仍需在监控设置中启用该渠道）；不选则不推送任何告警通知，故障仍会记录。</p>
+    </div>
+  </div>
+  <div class="task-foot">
+    <p class="muted" id="meshResult"></p>
+    <div class="actions">
+    <button class="btn" onclick="hide('meshMask')">取消</button>
+    <button class="btn primary" onclick="createMesh()">创建全网互拨</button>
+  </div>
+  </div>
+</div></div>
+
+<!-- 节点接入弹窗 -->
+<div class="modal-mask" id="nodeMask"><div class="modal">
+  <button class="modal-x" onclick="hide('nodeMask')" title="关闭">✕ 关闭</button>
+  <h3>添加监控节点</h3>
+  <div id="nodeHelp"></div>
+</div></div>
+
+<!-- 节点机器信息卡片 -->
+<div class="modal-mask" id="nodeInfoMask"><div class="modal">
+  <button class="modal-x modal-refresh" onclick="refreshNodeInfo(this)" title="刷新节点最新数据">⟳ 刷新</button>
+  <button class="modal-x" onclick="hide('nodeInfoMask')" title="关闭">✕ 关闭</button>
+  <div id="nodeInfoBody"></div>
+</div></div>
+
+<!-- 趋势图弹窗（MRTG 风格） -->
+<div class="modal-mask" id="chartMask"><div class="modal wide">
+  <button class="modal-x" onclick="hide('chartMask')" title="关闭">✕ 关闭</button>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-right:74px">
+    <h3 id="chartTitle" style="margin-bottom:0">时延趋势</h3>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+      <span class="muted" style="font-size:11px">查看时段</span>
+      <div class="tr-wrap">
+        <select id="trSel" class="tr-sel" onchange="trSelChanged()">
+          <option value="rt">最近5分钟</option>
+          <option value="10m">过去 10 分钟</option>
+          <option value="15m">15分钟</option>
+          <option value="30m" selected>30分钟</option>
+          <option value="1h">1小时</option>
+          <option value="3h">3小时</option>
+          <option value="6h">6小时</option>
+          <option value="12h">12小时</option>
+          <option value="1d">1天</option>
+          <option value="3d">3天</option>
+          <option value="7d">7天</option>
+          <option value="30d">30天</option>
+          <option value="custom">自定义时间</option>
+        </select>
+      </div>
+      <span class="muted" style="font-size:11px" id="chartRangeHint"></span>
+    </div>
+  </div>
+  <div id="trCustomBar" style="display:none;align-items:center;justify-content:flex-end;gap:6px;margin:-8px 74px 14px 0">
+    <input type="datetime-local" id="trFromDt" style="width:170px">
+    <span class="muted" style="font-size:11px">至</span>
+    <input type="datetime-local" id="trToDt" style="width:170px">
+    <button class="btn sm" onclick="trCustomCancel()">取消</button>
+    <button class="btn sm primary" onclick="trCustomApply()">应用</button>
+  </div>
+  <div id="chartBody"></div>
+</div></div>
+
+<!-- MTR 弹窗 -->
+<div class="modal-mask" id="mtrMask"><div class="modal" id="mtrModal">
+  <button class="modal-x" onclick="hide('mtrMask')" title="关闭">✕ 关闭</button>
+  <h3 id="mtrTitle">MTR 详情</h3>
+  <div id="mtrBody"></div>
+</div></div>
+
+<div class="gtip" id="gtip"></div>
+<div class="hpop" id="hpop"></div>
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

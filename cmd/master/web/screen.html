@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Watch · 网络态势大屏</title>
+<script>window.XW_VERSION='{{VERSION}}';</script>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGNpcmNsZSBjeD0nMTYnIGN5PScxNicgcj0nMTUnIGZpbGw9JyMwYjE1MjYnLz48Y2lyY2xlIGN4PScxNicBjeT0nMTYnIHI9JzEyJyBmaWxsPSdub25lJyBzdHJva2U9JyMyMmQzZWUnIHN0cm9rZS13aWR0aD0nMS42Jy8+PC9zdmc+">
+<link rel="stylesheet" href="/screen.css">
+</head>
+<body data-page="screen">
+<div class="screen-wrap">
+
+  <!-- 顶部标题栏 -->
+  <header class="sc-head">
+    <div class="sc-head-side left">
+      <button class="sc-back" onclick="location.href='/overview.html'" title="返回监控总览">‹ 控制台</button>
+    </div>
+    <div class="sc-title">
+      <div class="sc-title-main">X-Watch <span>网络态势感知大屏</span></div>
+      <div class="sc-title-sub">GLOBAL NETWORK SITUATION AWARENESS</div>
+    </div>
+    <div class="sc-head-side right">
+      <label class="sc-refresh" title="自动刷新间隔">
+        <span>⟳</span>
+        <select id="scRefreshSel" onchange="setRefreshInterval()">
+          <option value="5">5 秒</option>
+          <option value="10">10 秒</option>
+          <option value="15" selected>15 秒</option>
+          <option value="30">30 秒</option>
+          <option value="60">60 秒</option>
+          <option value="0">暂停</option>
+        </select>
+      </label>
+      <span class="sc-clock" id="scClock">--:--:--</span>
+      <button class="sc-fs" id="scFullBtn" onclick="toggleFullscreen()" title="整页全屏（等同 F11）">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <!-- 统计卡片 -->
+  <section class="sc-stats" id="scStats">
+    <div class="sc-stat cyan"><div class="sc-stat-ico">◉</div><div class="sc-stat-body"><div class="sc-stat-val" id="stNodes">0</div><div class="sc-stat-label">在线节点</div></div><div class="sc-stat-sub" id="stNodesSub">共 0 个</div></div>
+    <div class="sc-stat green"><div class="sc-stat-ico">⌁</div><div class="sc-stat-body"><div class="sc-stat-val" id="stTasks">0</div><div class="sc-stat-label">监测任务</div></div><div class="sc-stat-sub" id="stTasksSub">已启用 0</div></div>
+    <div class="sc-stat red"><div class="sc-stat-ico">!</div><div class="sc-stat-body"><div class="sc-stat-val" id="stAlerts">0</div><div class="sc-stat-label">活动告警</div></div><div class="sc-stat-sub" id="stAlertsSub">需关注</div></div>
+    <div class="sc-stat amber"><div class="sc-stat-ico">↯</div><div class="sc-stat-body"><div class="sc-stat-val" id="stAvg">--</div><div class="sc-stat-label">平均时延</div></div><div class="sc-stat-sub">毫秒 (ms)</div></div>
+  </section>
+
+  <!-- 主体三栏 -->
+  <section class="sc-main">
+
+    <!-- 左侧节点列表 -->
+    <aside class="sc-panel sc-left">
+      <div class="sc-panel-head"><span class="sc-panel-title">节点状态</span><span class="sc-panel-badge" id="nodeCount">0</span></div>
+      <div class="sc-panel-legend"><i class="dot on"></i>在线 <i class="dot off"></i>离线 <i class="dot unk"></i>未知位置</div>
+      <div class="sc-list" id="nodeList"><div class="sc-empty">加载中…</div></div>
+    </aside>
+
+    <!-- 中间地图 -->
+    <div class="sc-map-wrap" id="mapWrap">
+      <div id="scMap"></div>
+      <div class="sc-map-overlay">
+        <div class="sc-map-tip" id="mapTip">节点位置由 IP 归属地解析 · 点击光点查看详情</div>
+      </div>
+      <div class="sc-map-switch" id="scMapSwitch">
+        <button type="button" class="on" data-map="china" onclick="setMapMode('china')" title="中国地图">中国</button>
+        <button type="button" data-map="world" onclick="setMapMode('world')" title="全球地图">全球</button>
+      </div>
+      <div class="sc-map-controls">
+        <button onclick="scMapZoom(1)" title="放大">＋</button>
+        <button onclick="scMapZoom(-1)" title="缩小">－</button>
+        <button onclick="scMapReset()" title="重置视图">⟳</button>
+      </div>
+    </div>
+
+    <!-- 右侧任务列表 -->
+    <aside class="sc-panel sc-right">
+      <div class="sc-panel-head"><span class="sc-panel-title">任务状态</span><span class="sc-panel-badge" id="taskCount">0</span></div>
+      <div class="sc-panel-legend"><i class="dot ok"></i>正常 <i class="dot bad"></i>异常 <i class="dot pau"></i>停用</div>
+      <div class="sc-list" id="taskList"><div class="sc-empty">加载中…</div></div>
+    </aside>
+
+  </section>
+
+  <!-- 底部说明 -->
+  <footer class="sc-foot">
+    <span class="sc-foot-l">数据来源：X-Watch 主控 · <span id="scUpdated">--</span> 更新</span>
+    <span class="sc-foot-r">地图数据 © 阿里云 DataV · 仅供网络态势展示</span>
+  </footer>
+</div>
+
+<!-- 节点详情浮层 -->
+<div class="sc-modal" id="scModal" onclick="if(event.target===this)closeModal()">
+  <div class="sc-modal-box">
+    <div class="sc-modal-head"><span id="modalTitle">详情</span><button onclick="closeModal()">×</button></div>
+    <div class="sc-modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="/vendor/echarts.min.js"></script>
+<script src="/screen-cities.js"></script>
+<script src="/screen.js"></script>
+</body>
+</html>

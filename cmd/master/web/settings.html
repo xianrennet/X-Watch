@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Watch · 智能探测与运维洞察</title>
+<script>/* 主题预应用：默认深色；light 时显式切换，避免闪烁 */try{const t=localStorage.getItem('xs_theme');if(t==='light')document.documentElement.dataset.theme='light';else if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<script>window.XW_VERSION='{{VERSION}}';</script>
+<link rel="stylesheet" href="/common.css">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGNpcmNsZSBjeD0nMTYnIGN5PScxNicgcj0nMTUnIGZpbGw9JyMwYjE1MjYnLz48Y2lyY2xlIGN4PScxNicgY3k9JzE2JyByPScxMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuNicvPjxjaXJjbGUgY3g9JzE2JyBjeT0nMTYnIHI9JzYuMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuMScgb3BhY2l0eT0nLjYnLz48cGF0aCBkPSdNMTYgMTZWNGExMiAxMiAwIDAgMSAxMiAxMnonIGZpbGw9JyMyMmQzZWUnIGZpbGwtb3BhY2l0eT0nLjIyJy8+PGxpbmUgeDE9JzE2JyB5MT0nMTYnIHgyPScxNicgeTI9JzQnIHN0cm9rZT0nIzIyZDNlZScgc3Ryb2tlLXdpZHRoPScxLjYnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzEwLjUnIGN5PScxOS41JyByPScxLjknIGZpbGw9JyMyMmQzZWUnLz48L3N2Zz4=">
+</head>
+<body data-page="settings">
+<header><div class="hwrap">
+  <div class="brand" onclick="goDash()" title="返回监控总览" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goDash()}"><span class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6" opacity=".55"/><path d="M12 12V3a9 9 0 0 1 9 9z" fill="var(--cyan,#22d3ee)" fill-opacity=".2" stroke="none"/><path d="M12 12V3"/><circle cx="8" cy="14.6" r="1.4" fill="var(--cyan,#22d3ee)" stroke="none"/></svg></span><span class="brand-txt"><b>X-Watch</b><small>智能探测 · 运维洞察</small></span></div>
+  <nav id="nav">
+    <a href="/overview.html" data-page="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="1.5"/></svg>监控总览</a>
+    <a href="/agents.html" data-page="agents"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="7" rx="2"/><rect x="2.5" y="13" width="19" height="7" rx="2"/><circle cx="6.5" cy="7.5" r="1.3"/><circle cx="6.5" cy="16.5" r="1.3"/></svg>节点状态</a>
+    <a href="/tasks.html" data-page="tasks"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7H21"/></svg>拨测任务</a>
+    <a href="/incidents.html" data-page="incidents"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><line x1="12" y1="10" x2="12" y2="14.5"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg>故障事件</a>
+    <a href="/alerts.html" data-page="alerts"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.2 2 6.2H4S6 14 6 9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>告警记录</a>
+    <a href="/screen.html" data-page="screen"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="14" rx="1.5"/><path d="M8 21h8M12 17.5V21"/><path d="M4 13l4-4 3 3 4-5 5 6"/></svg>大屏展示</a>
+    <a href="/logs.html" data-page="logs"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>系统日志</a>
+    <a href="/settings.html" data-page="settings" class="active" aria-current="page"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg>监控设置</a>
+    <a href="/about.html" data-page="about"><svg viewBox="0 0 24 24"><path d="M12 2l8 3.5v6c0 5-3.4 9.3-8 10.5C7.4 20.8 4 16.5 4 11.5v-6L12 2z"/><path d="M8.5 12l2.5 2.6 4.5-5"/></svg>关于系统</a>
+  </nav>
+  <span class="muted mono" id="clock"></span>
+  <button class="btn sm themebtn" id="themeBtn" onclick="toggleTheme()" title="切换到夜间模式" aria-label="切换日间/夜间模式">
+    <svg id="icMoon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg id="icSun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></svg>
+  </button>
+  <button class="btn sm" onclick="logout()">退出</button>
+</div></header>
+<main>
+  <!-- 监控设置 -->
+<div id="tab-settings">
+    <!-- 版本更新已迁至「关于」页 -->
+    <div class="card"><h2>基础设置</h2>
+      <div class="fg4b">
+        <div class="field"><label>系统名称（告警标题前缀）</label><input id="setSystem"></div>
+        <div class="field"><label>Agent 接入令牌 <span class="help" onclick="helpPop(event,'token')">?</span></label>
+          <div class="token-row">
+            <input id="setToken" type="password" autocomplete="off" placeholder="已遮蔽；输入新值可替换令牌">
+            <button type="button" class="ibtn" onclick="revealToken()" title="确认后临时显示明文令牌（60 秒）" aria-label="显示令牌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button type="button" class="ibtn" onclick="copyToken()" title="确认后复制明文令牌" aria-label="复制令牌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+        </div>
+        <button class="btn primary" onclick="saveSettings()">保存设置</button>
+      </div>
+    </div>
+    <div class="card"><h2>管理员账号 <span class="help" onclick="helpPop(event,'admin')">?</span></h2>
+      <div class="adm-grid">
+        <div class="field"><label>用户名</label><input id="setAdminUser" readonly></div>
+        <div class="field"><label>配置文件路径 <span class="muted">（相对程序目录）</span></label><input id="setConfigPath" readonly title="路径相对程序目录"></div>
+        <div class="field"><label>密码存储</label><input value="AES 密文（x-watch.yaml）" readonly></div>
+      </div>
+      <div style="border-top:1px dashed var(--border);margin:14px 0 12px"></div>
+      <h2 style="font-size:12.5px;margin-bottom:10px">修改密码</h2>
+      <div class="adm-grid">
+        <div class="field"><label>原密码</label><input id="pwOld" type="password" autocomplete="current-password" placeholder="当前登录密码"></div>
+        <div class="field"><label>新密码（至少 6 位）</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="设置新密码"></div>
+        <div class="field"><label>确认新密码</label><input id="pwNew2" type="password" autocomplete="new-password" placeholder="再输入一次"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+        <button class="btn primary" onclick="changePassword()">修改密码</button>
+        <span class="muted" style="font-size:11px">立即生效并写入 x-watch.yaml（密文保存），当前登录状态保持，下次登录用新密码</span>
+      </div>
+    </div>
+    <div class="card"><h2>监控默认参数与数据保留（新建任务未单独设置时采用） <span class="help" onclick="helpPop(event,'defaults')">?</span></h2>
+      <div class="def-grid">
+        <div class="field"><label>默认拨测间隔（秒）</label><input id="setInterval" type="number" min="5" max="3600" value="60"></div>
+        <div class="field"><label>丢包率异常阈值（%） <span class="help" onclick="helpPop(event,'loss')">?</span></label><input id="setLoss" type="number" min="0" max="100" placeholder="默认 100"></div>
+        <div class="field"><label>Ping 快连包数（1-100） <span class="help" onclick="helpPop(event,'pingcount')">?</span></label><input id="setPingCount" type="number" min="1" max="100" placeholder="默认 10"></div>
+        <div class="field"><label>延迟告警阈值（ms）</label><input id="setLatency" type="number" min="0" placeholder="默认 3000"></div>
+        <div class="field"><label>SSL 剩余告警（天）</label><input id="setSSL" type="number" min="0" placeholder="默认 30"></div>
+        <div class="field"><label>连续失败 N 次告警</label><input id="setFail" type="number" min="1" max="100" value="3"></div>
+        <div class="field"><label>连续成功 N 次恢复</label><input id="setOk" type="number" min="1" max="100" value="2"></div>
+        <div class="field"><label>监测数据保留时长（天） <span class="help" onclick="helpPop(event,'retention')">?</span></label>
+          <input id="setRetention" type="number" min="1" max="180" value="7">
+        </div>
+        <div class="field" style="grid-column:span 4;align-self:end">
+          <label style="visibility:hidden">.</label>
+          <div class="sw-line" onclick="const c=$('setRevPub');c.checked=!c.checked">
+            <input type="checkbox" id="setRevPub" onclick="event.stopPropagation()">
+            <span>内网节点回程探测自动改用公网地址 <span class="help" onclick="helpPop(event,'reverse')">?</span></span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px dashed var(--border);padding-top:11px;margin-top:12px">
+        <button class="btn primary" onclick="saveSettings()">保存设置</button>
+        <button class="btn" onclick="applyDefaultsToTasks()">应用到所有任务（间隔+超时）</button>
+        <span class="muted" style="font-size:11px">先保存，再将默认间隔/延迟阈值批量套用到全部已有任务</span>
+      </div>
+    </div>
+    <div class="card"><h2>系统时间同步 <span class="help" onclick="helpPop(event,'timesync')">?</span></h2>
+      <div class="ts-grid">
+        <div class="field"><label>配置方式</label>
+          <select id="tsMode"><option value="builtin">内置NTP服务器</option></select>
+        </div>
+        <div class="field"><label>系统时区</label>
+          <select id="tsTZ">
+            <option value="">跟随系统（不修改）</option>
+            <option value="Asia/Shanghai">中国标准时间 (UTC+8)</option>
+            <option value="Asia/Tokyo">日本标准时间 (UTC+9)</option>
+            <option value="UTC">协调世界时 (UTC)</option>
+            <option value="America/New_York">美国东部时间</option>
+            <option value="Europe/London">英国伦敦时间</option>
+          </select>
+        </div>
+        <div class="field"><label>NTP服务器</label>
+          <select id="tsServer" onchange="tsServerChanged()">
+            <option value="default">默认</option>
+            <option value="ntsc">中国国家授时中心时间服务器</option>
+            <option value="aliyun">阿里云NTP时间服务器</option>
+            <option value="tencent">腾讯云NTP时间服务器</option>
+            <option value="baidu">百度NTP时间服务器</option>
+            <option value="intl">国际NTP时间服务器</option>
+            <option value="custom">自定义</option>
+          </select>
+        </div>
+        <div class="field"><label>同步间隔（分钟 1-1440）</label>
+          <input id="tsInterval" type="number" min="1" max="1440" value="720">
+        </div>
+        <div class="field"><label>启用自动同步</label>
+          <label class="ts-toggle"><input type="checkbox" id="tsEnabled" onchange="tsToggleChanged()"><span class="ts-track"></span><span id="tsEnabledText">关闭</span></label>
+        </div>
+      </div>
+      <div class="field" id="tsCustomWrap" style="display:none;margin-top:10px"><label>自定义 NTP 地址（主机或 host:port）</label>
+        <input id="tsCustom" placeholder="如 ntp.example.com 或 10.0.0.1:123" style="max-width:360px">
+      </div>
+      <div class="ts-status">
+        <label class="ts-node-sync" title="主控每次同步时间时，同时给所有节点下发同一 NTP 地址的校时指令；离线节点上线后自动执行"><input type="checkbox" id="tsAgentEnabled" onchange="tsAgentToggleChanged()"><span>节点时间同步</span></label>
+        <span class="badge off" id="tsBadge">未同步</span>
+        <span class="muted" id="tsDetail">上次同步：<b>无记录</b> · 主控系统时间：<b id="tsSysTime">-</b></span>
+        <button class="btn primary sm" onclick="timeSyncNow()" id="tsBtn">立即同步</button>
+        <button class="btn sm" onclick="saveTimeSync()">保存设置</button>
+      </div>
+    </div>
+    <div class="card"><h2>Prometheus / VictoriaMetrics 导出 <span class="help" onclick="helpPop(event,'remotewrite')">?</span></h2>
+      <div class="ts-grid">
+        <div class="field"><label>启用导出</label>
+          <label class="ts-toggle"><input type="checkbox" id="rwEnabled" onchange="rwToggleChanged()"><span class="ts-track"></span><span id="rwEnabledText">关闭</span></label>
+        </div>
+        <div class="field"><label>写入地址（完整 URL）</label>
+          <input id="rwURL" placeholder="http://victoriametrics:8428/api/v1/write" style="max-width:none">
+        </div>
+        <div class="field"><label>导出间隔（秒 5-86400）</label>
+          <input id="rwInterval" type="number" min="5" max="86400" value="30">
+        </div>
+        <div class="field"><label>Bearer Token（可选）</label>
+          <input id="rwToken" type="password" placeholder="留空则不携带 Authorization" style="max-width:none">
+        </div>
+      </div>
+      <div class="ts-status" style="margin-top:12px">
+        <span class="badge off" id="rwBadge">未启用</span>
+        <span class="muted" id="rwDetail">导出状态：尚未推送</span>
+        <button class="btn primary sm" onclick="saveRemoteWrite()">保存设置</button>
+        <button class="btn sm" onclick="testRemoteWrite()">立即推送测试</button>
+      </div>
+    </div>
+    <div class="card"><h2>告警通知渠道（勾选启用，可多选） <span class="help" onclick="helpPop(event,'webhook')">?</span></h2>
+      <div class="ch-grid">
+        <div class="ch-col">
+          <div class="ch-box" id="chBoxWecom">
+            <div class="ch-hd"><input type="checkbox" id="setChWecom" onchange="this.closest('.ch-box').classList.toggle('on',this.checked)">💬 企业微信机器人</div>
+            <div class="field"><label>机器人地址</label>
+              <input id="setWebhook" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxx">
+            </div>
+            <div class="field"><label>Webhook 密钥（可选，留空不更新）</label><input id="setWecomSecret" type="password" placeholder="••••••"></div>
+          </div>
+          <div class="ch-box" id="chBoxFeishu">
+            <div class="ch-hd"><input type="checkbox" id="setChFeishu" onchange="this.closest('.ch-box').classList.toggle('on',this.checked)">🐦 飞书机器人</div>
+            <div class="field"><label>机器人地址</label>
+              <input id="setFeishuURL" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/xxxx">
+            </div>
+            <div class="field"><label>加签密钥（可选，留空不更新）</label><input id="setFeishuSecret" type="password" placeholder="••••••"></div>
+          </div>
+          <div class="ch-box" id="chBoxDing">
+            <div class="ch-hd"><input type="checkbox" id="setChDing" onchange="this.closest('.ch-box').classList.toggle('on',this.checked)">🔵 钉钉机器人</div>
+            <div class="field"><label>机器人地址</label>
+              <input id="setDingURL" placeholder="https://oapi.dingtalk.com/robot/send?access_token=xxxx">
+            </div>
+            <div class="field"><label>加签密钥（可选，SEC 开头，留空不更新）</label><input id="setDingSecret" type="password" placeholder="••••••"></div>
+          </div>
+          <div class="ch-box" id="chBoxCustom">
+            <div class="ch-hd"><input type="checkbox" id="setChCustom" onchange="this.closest('.ch-box').classList.toggle('on',this.checked)">🔗 自定义 Webhook</div>
+            <div class="field"><label>Webhook 地址</label>
+              <input id="setCustomURL" placeholder="https://your-domain.com/hook">
+            </div>
+            <p class="muted" style="margin:0;font-size:11px;line-height:1.7">以 POST JSON 推送：<code>{"text":"告警正文"}</code>（Content-Type: application/json）。</p>
+          </div>
+        </div>
+        <div class="ch-col">
+          <div class="ch-box" id="chBoxEmail">
+            <div class="ch-hd"><input type="checkbox" id="setChEmail" onchange="this.closest('.ch-box').classList.toggle('on',this.checked)">✉️ 邮件（SMTP）</div>
+            <div class="field"><label>SMTP 服务器</label><input id="setSMTPHost" placeholder="smtp.qq.com"></div>
+            <div class="field"><label>端口（465+SSL）</label><input id="setSMTPPort" type="number" placeholder="465"></div>
+            <div class="field"><label>账号</label><input id="setSMTPUser" placeholder="you@qq.com"></div>
+            <div class="field"><label>密码/授权码（密文不更新）</label><input id="setSMTPPass" type="password" placeholder="••••••"></div>
+            <div class="field"><label>发件人</label><input id="setEmailFrom" placeholder="you@qq.com"></div>
+            <div class="field"><label>收件人（逗号分隔）</label><input id="setEmailTo" placeholder="a@x.com,b@y.com"></div>
+            <div class="field"><label>故障告警主题模板</label><input id="setSubjectTpl" placeholder="默认：{系统名称} 告警 [{时间}]"></div>
+            <div class="field"><label>恢复通知主题模板</label><input id="setRecoverSubjectTpl" placeholder="默认：{系统名称} 恢复 [{时间}]"></div>
+            <div class="tls-row">
+              <label class="tls-opt"><input type="checkbox" id="setTLSImplicit" onchange="setTLSMode('implicit')"> 隐式 TLS（465）</label>
+              <label class="tls-opt"><input type="checkbox" id="setTLSStarttls" onchange="setTLSMode('starttls')"> STARTTLS（587/25）</label>
+              <label class="tls-opt"><input type="checkbox" id="setSkipVerify"> 跳过证书校验</label>
+            </div>
+            <p class="mail-note muted">465 走隐式 TLS；587/25 走 STARTTLS；QQ/163 邮箱请填「授权码」，密码/密钥框留空表示不修改。</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px dashed var(--border);padding-top:11px;margin-top:11px">
+        <button class="btn primary" onclick="saveSettings()">保存设置</button>
+        <button class="btn" onclick="testAlert()">📨 发送测试告警</button>
+        <span class="muted" style="font-size:11px">先保存渠道配置，再发送测试告警；测试会同时推送所有已启用的渠道。</span>
+      </div>
+    </div>
+    <div class="card"><h2>告警文案模板（正文 · 自定义推送文案） <span class="help" onclick="helpPop(event,'alerttpl')">?</span></h2>
+      <p class="muted" style="font-size:11.5px;line-height:1.85;margin-bottom:12px">所有渠道（企业微信 / 钉钉 / 飞书 / 邮件）共用同一份正文文案；故障告警与恢复通知的邮件主题在「告警通知渠道 · 邮件」中分别设置。留空则使用内置默认格式。可用占位符：<code>{系统名称}</code> <code>{时间}</code> <code>{类型}</code> <code>{任务}</code> <code>{节点}</code> <code>{消息}</code> <code>{详情}</code>（未使用的占位符会原样保留，便于排查）。</p>
+      <div class="tpl-grid">
+        <div class="field"><label>故障 / 异常类告警正文</label>
+          <textarea id="setTplIssue" rows="4" placeholder="默认：{系统名称} 告警&#10;时间：{时间}&#10;{消息}&#10;{详情}"></textarea></div>
+        <div class="field"><label>恢复类通知正文</label>
+          <textarea id="setTplRecover" rows="4" placeholder="默认：{系统名称} 恢复&#10;时间：{时间}&#10;{消息}&#10;{详情}"></textarea></div>
+      </div>
+      <div class="tpl-actions">
+        <button class="btn primary" onclick="saveSettings()">保存设置</button>
+        <button class="btn" onclick="tplPreview()">预览效果</button>
+        <button class="btn" onclick="tplReset()">恢复默认</button>
+        <span class="muted" style="font-size:11px">预览用一条示例告警渲染占位符；「恢复默认」清空为内置格式（保存后生效）</span>
+      </div>
+    </div>
+    <div class="card"><h2>IP 归属库</h2>
+      <div class="geopaths">
+        <div class="geopath">
+          <label>IPv4 数据库路径 <span class="geo-badge wait" id="geoLibBadgeV4">正在检测…</span></label>
+          <input id="geoLibPathV4" placeholder="如 data/ip2region_v4.xdb" title="路径相对程序目录，留空则不使用该族本地库" oninput="geoLibPathChanged('v4')">
+        </div>
+        <div class="geopath">
+          <label>IPv6 数据库路径 <span class="geo-badge wait" id="geoLibBadgeV6">正在检测…</span></label>
+          <input id="geoLibPathV6" placeholder="如 data/ip2region_v6.xdb" title="路径相对程序目录，留空则不使用该族本地库" oninput="geoLibPathChanged('v6')">
+        </div>
+      </div>
+      <input type="file" id="geoLibFileV4" accept=".xdb" hidden onchange="geoLibUpload('v4')">
+      <input type="file" id="geoLibFileV6" accept=".xdb" hidden onchange="geoLibUpload('v6')">
+      <div class="geo-tools">
+        <button class="btn sm" onclick="geoLibFetch('v4')">在线下载 v4 库</button>
+        <button class="btn sm" onclick="geoLibFetch('v6')">在线下载 v6 库</button>
+        <button class="btn sm" onclick="geoLibPick('v4')">上传 v4 库</button>
+        <button class="btn sm" onclick="geoLibPick('v6')">上传 v6 库</button>
+        <span class="geo-query-lb muted">查询测试</span>
+        <input id="geoLibTestIP" placeholder="IP / 域名">
+        <button class="btn sm" onclick="geoLibTest()">查询</button>
+        <span id="geoLibTestOut" class="muted"></span>
+      </div>
+      <div class="geo-ready muted" id="geoReady"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">X-Watch · © xianrennet@qq.com · <span id="footVer" class="js-ver"></span></footer>
+
+<!-- 任务弹窗 -->
+<div class="modal-mask" id="taskMask"><div class="modal">
+  <button class="modal-x" onclick="hide('taskMask')" title="关闭">✕ 关闭</button>
+  <h3 id="taskModalTitle">新建拨测任务</h3>
+  <div class="form-grid tform">
+    <div class="field f6"><label>任务名称</label><input id="tfName" placeholder="如：北京→上海线路质量"></div>
+    <div class="field f6"><label>标签（可选，用于筛选）</label><input id="tfGroup" placeholder="如：华东 / 生产环境" autocomplete="off" onfocus="tgOpen()" oninput="tgFilter()" onblur="tgBlur()"><div id="tfGroupList" class="tg-pop"></div></div>
+    <div class="field f6"><label>类型（拨测方式与地址族）</label>
+      <select id="tfType" onchange="tfTypeChanged()"><option value="ping">ICMP Ping (IPv4)</option><option value="ping6">ICMP Ping (IPv6)</option><option value="tcp">TCP 端口 (IPv4)</option><option value="tcp6">TCP 端口 (IPv6)</option><option value="http">HTTP(S) (IPv4)</option><option value="http6">HTTP(S) (IPv6)</option><option value="dns">DNS 解析 (IPv4)</option><option value="dns6">DNS 解析 (IPv6)</option></select>
+    </div>
+    <div class="field full">
+      <div class="lab-bar"><label>执行节点（发起拨测的监控节点，可多选）</label><div class="check-bar"><select class="grp-filter" id="tfSourcesFilter" onchange="filterTaskAgents('tfSources','tfSourcesFilter')" title="按标签筛选节点"><option value="">全部标签</option></select><button type="button" class="btn sm" onclick="toggleChecks('tfSources',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('tfSources',false)">全不选</button></div></div>
+      <div class="checks" id="tfSources"></div>
+      <p class="fhint" id="tfV6Hint" style="display:none"></p>
+    </div>
+    <div class="field full">
+      <div class="lab-bar"><label>拨测目标（勾选节点可多选，每个节点一条互拨任务；填写下方自定义地址时以地址为准，只创建一条任务）</label><div class="check-bar"><select class="grp-filter" id="tfTargetsFilter" onchange="filterTaskAgents('tfTargets','tfTargetsFilter')" title="按标签筛选节点"><option value="">全部标签</option></select><button type="button" class="btn sm" onclick="toggleChecks('tfTargets',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('tfTargets',false)">全不选</button></div></div>
+      <div class="checks" id="tfTargets"></div>
+    </div>
+    <div class="field"><label class="tgt-label">自定义目标(填写后忽略上方勾选的节点目标；大屏别名默认同地址)</label><div id="tfCustomTargets" class="tgt-list"></div></div>
+    <div class="field"><label>端口</label><input id="tfPort" type="number" placeholder="80"></div>
+    <div class="field"><label>HTTP 路径</label><input id="tfPath" placeholder="/healthz"><p class="fhint">留空表示根路径 /；需以 / 开头</p></div>
+    <div class="field"><label>期望响应关键字（可选）</label><input id="tfKeyword" placeholder="如 ok / healthy"><p class="fhint">响应正文包含任一关键字才算成功</p></div>
+    <div class="field"><label>SSL 证书剩余告警（天）</label><input id="tfSSL" type="number" placeholder="默认 30，0=不检测"><p class="fhint">默认取全局；仅 HTTPS 目标生效</p></div>
+    <div class="field"><label>指定 DNS 服务器（可选）</label><input id="tfDNS" placeholder="如 2400:3200::1，留空用系统 DNS"><p class="fhint" id="tfDNSHint">仅域名目标生效；DNS 解析 (IPv6) 请填写 IPv6 DNS 服务器</p></div>
+    <div class="field"><label>延迟阈值告警（ms，可选）</label><input id="tfLatency" type="number" placeholder="默认 3000，0=不检测"><p class="fhint">默认取全局；超过判定「延迟过高」</p></div>
+    <div class="field"><label>丢包率异常阈值（%）</label><input id="tfLoss" type="number" min="0" max="100" placeholder="默认 100，0=不判定"><p class="fhint">默认取全局；100 表示全部丢包才算失败</p></div>
+    <div class="field"><label>拨测间隔（秒，≥5）</label><input id="tfInterval" type="number" placeholder="默认 60"><p class="fhint">默认取全局；两次拨测的间隔，建议 10–300 秒</p></div>
+    <div class="field"><label>连续失败 N 次触发告警</label><input id="tfFail" type="number" value="3"><p class="fhint">连续 N 次失败才告警，防止网络抖动误报</p></div>
+    <div class="field"><label>连续成功 N 次判定恢复</label><input id="tfOk" type="number" value="2"><p class="fhint">告警后连续 N 次成功才发送恢复通知</p></div>
+    <div class="field full">
+      <div class="lab-bar"><label>告警推送渠道（可多选，未启用 / 未配置的渠道不可选）</label><div class="check-bar"><button type="button" class="btn sm" onclick="toggleChecks('tfChannels',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('tfChannels',false)">全不选</button></div></div>
+      <div class="checks" id="tfChannels"></div>
+      <p class="fhint">勾选后仅推送到所选渠道（仍需在监控设置中启用该渠道）；不选则不推送任何告警通知，故障仍会记录。</p>
+    </div>
+  </div>
+  <div class="task-foot">
+    <p class="muted" id="taskResult"></p>
+    <div class="actions">
+      <button class="btn" onclick="closeTaskModal()">取消</button>
+      <button class="btn primary" onclick="saveTask()">保存</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- 全网互拨弹窗 -->
+<div class="modal-mask" id="meshMask"><div class="modal">
+  <button class="modal-x" onclick="hide('meshMask')" title="关闭">✕ 关闭</button>
+  <h3>⚡ 一键全网互拨</h3>
+  <div class="form-grid mesh-grid">
+    <div class="field"><label>IP 版本（互拨地址族）</label>
+      <select id="mfIPVersion" onchange="mfIPVersionChanged()"><option value="">自动（双栈优先 IPv4）</option><option value="ipv4">仅 IPv4</option><option value="ipv6">仅 IPv6</option></select>
+      <p class="fhint">固定 ICMP Ping；「仅 IPv6」只显示支持 IPv6 的节点</p>
+      <p class="fhint" id="mfV6Hint" style="display:none"></p>
+    </div>
+    <div class="field"><label>拨测间隔（秒）</label><input id="mfInterval" type="number" value="60" min="5" max="3600"><p class="fhint">5-3600，默认跟随「监控默认参数」</p></div>
+    <div class="field"><label>连续失败 N 次告警</label><input id="mfFail" type="number" value="3"></div>
+    <div class="field"><label>连续成功 N 次恢复</label><input id="mfOk" type="number" value="2"></div>
+    <div class="field full">
+      <div class="lab-bar"><label>参与节点（至少选择 2 个，未选则不创建任务）</label><div class="check-bar"><button type="button" class="btn sm" onclick="toggleChecks('mfSources',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('mfSources',false)">全不选</button></div></div>
+      <div class="checks" id="mfSources"></div>
+    </div>
+    <div class="field full">
+      <div class="lab-bar"><label>告警推送渠道（可多选，未启用 / 未配置的渠道不可选）</label><div class="check-bar"><button type="button" class="btn sm" onclick="toggleChecks('mfChannels',true)">全选</button><button type="button" class="btn sm" onclick="toggleChecks('mfChannels',false)">全不选</button></div></div>
+      <div class="checks" id="mfChannels"></div>
+      <p class="fhint">勾选后仅推送到所选渠道（仍需在监控设置中启用该渠道）；不选则不推送任何告警通知，故障仍会记录。</p>
+    </div>
+  </div>
+  <div class="task-foot">
+    <p class="muted" id="meshResult"></p>
+    <div class="actions">
+    <button class="btn" onclick="hide('meshMask')">取消</button>
+    <button class="btn primary" onclick="createMesh()">创建全网互拨</button>
+  </div>
+  </div>
+</div></div>
+
+<div class="modal-mask" id="nodeInfoMask"><div class="modal">
+  <button class="modal-x modal-refresh" onclick="refreshNodeInfo(this)" title="刷新节点最新数据">⟳ 刷新</button>
+  <button class="modal-x" onclick="hide('nodeInfoMask')" title="关闭">✕ 关闭</button>
+  <div id="nodeInfoBody"></div>
+</div></div>
+
+<!-- 趋势图弹窗（MRTG 风格） -->
+<div class="modal-mask" id="chartMask"><div class="modal wide">
+  <button class="modal-x" onclick="hide('chartMask')" title="关闭">✕ 关闭</button>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-right:74px">
+    <h3 id="chartTitle" style="margin-bottom:0">时延趋势</h3>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+      <span class="muted" style="font-size:11px">查看时段</span>
+      <div class="tr-wrap">
+        <select id="trSel" class="tr-sel" onchange="trSelChanged()">
+          <option value="rt">最近5分钟</option>
+          <option value="10m">过去 10 分钟</option>
+          <option value="15m">15分钟</option>
+          <option value="30m" selected>30分钟</option>
+          <option value="1h">1小时</option>
+          <option value="3h">3小时</option>
+          <option value="6h">6小时</option>
+          <option value="12h">12小时</option>
+          <option value="1d">1天</option>
+          <option value="3d">3天</option>
+          <option value="7d">7天</option>
+          <option value="30d">30天</option>
+          <option value="custom">自定义时间</option>
+        </select>
+      </div>
+      <span class="muted" style="font-size:11px" id="chartRangeHint"></span>
+    </div>
+  </div>
+  <div id="trCustomBar" style="display:none;align-items:center;justify-content:flex-end;gap:6px;margin:-8px 74px 14px 0">
+    <input type="datetime-local" id="trFromDt" style="width:170px">
+    <span class="muted" style="font-size:11px">至</span>
+    <input type="datetime-local" id="trToDt" style="width:170px">
+    <button class="btn sm" onclick="trCustomCancel()">取消</button>
+    <button class="btn sm primary" onclick="trCustomApply()">应用</button>
+  </div>
+  <div id="chartBody"></div>
+</div></div>
+
+<!-- MTR 弹窗 -->
+<div class="modal-mask" id="mtrMask"><div class="modal" id="mtrModal">
+  <button class="modal-x" onclick="hide('mtrMask')" title="关闭">✕ 关闭</button>
+  <h3 id="mtrTitle">MTR 详情</h3>
+  <div id="mtrBody"></div>
+</div></div>
+
+<!-- 告警文案预览弹窗 -->
+<div class="modal-mask" id="tplPreviewMask"><div class="modal" style="width:760px">
+  <button class="modal-x" onclick="hide('tplPreviewMask')" title="关闭">✕ 关闭</button>
+  <h3 style="margin-bottom:14px;padding-right:74px">预览效果 · 示例渲染</h3>
+  <div class="tpl-pv-head"><span class="muted" style="font-size:11px">故障类（渠道正文）</span></div>
+  <pre id="tplPreviewText" class="tpl-pv-text"></pre>
+  <div class="tpl-pv-head" style="margin-top:12px"><span class="muted" style="font-size:11px">恢复类（渠道正文）</span></div>
+  <pre id="tplPreviewText2" class="tpl-pv-text"></pre>
+  <div class="tpl-pv-head" style="margin-top:12px"><span class="muted" style="font-size:11px">故障告警邮件主题</span></div>
+  <pre id="tplPreviewSubj" class="tpl-pv-text"></pre>
+  <div class="tpl-pv-head" style="margin-top:12px"><span class="muted" style="font-size:11px">恢复通知邮件主题</span></div>
+  <pre id="tplPreviewRecoverSubj" class="tpl-pv-text"></pre>
+</div></div>
+
+<div class="gtip" id="gtip"></div>
+<div class="hpop" id="hpop"></div>
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Watch · 智能探测与运维洞察</title>
+<script>/* 主题预应用：默认深色；light 时显式切换，避免闪烁 */try{const t=localStorage.getItem('xs_theme');if(t==='light')document.documentElement.dataset.theme='light';else if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<script>window.XW_VERSION='{{VERSION}}';</script>
+<link rel="stylesheet" href="/common.css">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGNpcmNsZSBjeD0nMTYnIGN5PScxNicgcj0nMTUnIGZpbGw9JyMwYjE1MjYnLz48Y2lyY2xlIGN4PScxNicgY3k9JzE2JyByPScxMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuNicvPjxjaXJjbGUgY3g9JzE2JyBjeT0nMTYnIHI9JzYuMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuMScgb3BhY2l0eT0nLjYnLz48cGF0aCBkPSdNMTYgMTZWNGExMiAxMiAwIDAgMSAxMiAxMnonIGZpbGw9JyMyMmQzZWUnIGZpbGwtb3BhY2l0eT0nLjIyJy8+PGxpbmUgeDE9JzE2JyB5MT0nMTYnIHgyPScxNicgeTI9JzQnIHN0cm9rZT0nIzIyZDNlZScgc3Ryb2tlLXdpZHRoPScxLjYnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzEwLjUnIGN5PScxOS41JyByPScxLjknIGZpbGw9JyMyMmQzZWUnLz48L3N2Zz4=">
+</head>
+<body data-page="logs">
+<header><div class="hwrap">
+  <div class="brand" onclick="goDash()" title="返回监控总览" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goDash()}"><span class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6" opacity=".55"/><path d="M12 12V3a9 9 0 0 1 9 9z" fill="var(--cyan,#22d3ee)" fill-opacity=".2" stroke="none"/><path d="M12 12V3"/><circle cx="8" cy="14.6" r="1.4" fill="var(--cyan,#22d3ee)" stroke="none"/></svg></span><span class="brand-txt"><b>X-Watch</b><small>智能探测 · 运维洞察</small></span></div>
+  <nav id="nav">
+    <a href="/overview.html" data-page="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="1.5"/></svg>监控总览</a>
+    <a href="/agents.html" data-page="agents"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="7" rx="2"/><rect x="2.5" y="13" width="19" height="7" rx="2"/><circle cx="6.5" cy="7.5" r="1.3"/><circle cx="6.5" cy="16.5" r="1.3"/></svg>节点状态</a>
+    <a href="/tasks.html" data-page="tasks"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7H21"/></svg>拨测任务</a>
+    <a href="/incidents.html" data-page="incidents"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><line x1="12" y1="10" x2="12" y2="14.5"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg>故障事件</a>
+    <a href="/alerts.html" data-page="alerts"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.2 2 6.2H4S6 14 6 9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>告警记录</a>
+    <a href="/screen.html" data-page="screen"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="14" rx="1.5"/><path d="M8 21h8M12 17.5V21"/><path d="M4 13l4-4 3 3 4-5 5 6"/></svg>大屏展示</a>
+    <a href="/logs.html" data-page="logs" class="active" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>系统日志</a>
+    <a href="/settings.html" data-page="settings"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg>监控设置</a>
+    <a href="/about.html" data-page="about"><svg viewBox="0 0 24 24"><path d="M12 2l8 3.5v6c0 5-3.4 9.3-8 10.5C7.4 20.8 4 16.5 4 11.5v-6L12 2z"/><path d="M8.5 12l2.5 2.6 4.5-5"/></svg>关于系统</a>
+  </nav>
+  <span class="muted mono" id="clock"></span>
+  <button class="btn sm themebtn" id="themeBtn" onclick="toggleTheme()" title="切换到夜间模式" aria-label="切换日间/夜间模式">
+    <svg id="icMoon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg id="icSun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></svg>
+  </button>
+  <button class="btn sm" onclick="logout()">退出</button>
+</div></header>
+<main>
+  <!-- 系统日志 -->
+<div id="tab-logs">
+    <div class="stats" id="logStats"></div>
+    <div class="card">
+      <h2>日志筛选 <span class="muted" style="font-weight:400;font-size:11px">（记录主控运行事件与关键操作；自动保留 30 天 / 最多 10000 条）</span></h2>
+      <div class="log-filter">
+        <select id="logLevel" onchange="logsFilterChanged()">
+          <option value="all">全部级别</option>
+          <option value="INFO">INFO · 信息</option>
+          <option value="WARN">WARN · 警告</option>
+          <option value="ERROR">ERROR · 错误</option>
+        </select>
+        <select id="logModule" onchange="logsFilterChanged()"><option value="all">全部模块</option></select>
+        <select id="logRange" onchange="logsFilterChanged()">
+          <option value="all">全部时间</option>
+          <option value="1h">最近 1 小时</option>
+          <option value="24h">最近 24 小时</option>
+          <option value="7d">最近 7 天</option>
+        </select>
+        <input id="logQuery" type="text" placeholder="搜索内容 / 模块 / IP" onkeydown="if(event.key==='Enter')logsFilterChanged()">
+        <select id="logSize" onchange="logsFilterChanged()">
+          <option value="10">每页 10 条</option>
+          <option value="20">每页 20 条</option>
+          <option value="30">每页 30 条</option>
+          <option value="50">每页 50 条</option>
+          <option value="100">每页 100 条</option>
+        </select>
+        <button class="btn sm" onclick="logsFilterChanged()">查询</button>
+        <button class="btn sm" onclick="manualRefresh(this)" title="立即重新拉取数据">⟳ 刷新</button>
+        <label class="log-auto"><input type="checkbox" id="logAuto" checked onchange="logAutoChanged()"> 自动刷新</label>
+        <span class="log-filter-spacer"></span>
+        <button class="btn sm" onclick="exportLogs()">导出 CSV</button>
+        <button class="btn sm danger" onclick="clearLogs()">清空日志</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>日志明细 <span class="muted" id="logCount" style="font-weight:400;font-size:11px"></span>
+        <button class="btn sm" id="logPrev" onclick="logPage(LOG.page-1)">‹ 上一页</button>
+        <button class="btn sm" id="logNext" onclick="logPage(LOG.page+1)">下一页 ›</button>
+      </h2>
+      <table>
+        <thead><tr><th style="width:152px">时间</th><th style="width:82px">级别</th><th style="width:108px">模块</th><th>内容</th><th style="width:300px">来源 IP</th></tr></thead>
+        <tbody id="logRows"><tr><td colspan="5" class="muted" style="text-align:center;padding:18px">正在加载系统日志…</td></tr></tbody>
+      </table>
+      <div class="log-pager" id="logPager"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">X-Watch · © xianrennet@qq.com · <span id="footVer" class="js-ver"></span></footer>
+
+<div class="gtip" id="gtip"></div>
+<div class="hpop" id="hpop"></div>
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

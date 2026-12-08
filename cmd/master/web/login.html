@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGNpcmNsZSBjeD0nMTYnIGN5PScxNicgcj0nMTUnIGZpbGw9JyMwYjE1MjYnLz48Y2lyY2xlIGN4PScxNicgY3k9JzE2JyByPScxMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuNicvPjxjaXJjbGUgY3g9JzE2JyBjeT0nMTYnIHI9JzYuMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuMScgb3BhY2l0eT0nLjYnLz48cGF0aCBkPSdNMTYgMTZWNGExMiAxMiAwIDAgMSAxMiAxMnonIGZpbGw9JyMyMmQzZWUnIGZpbGwtb3BhY2l0eT0nLjIyJy8+PGxpbmUgeDE9JzE2JyB5MT0nMTYnIHgyPScxNicgeTI9JzQnIHN0cm9rZT0nIzIyZDNlZScgc3Ryb2tlLXdpZHRoPScxLjYnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzEwLjUnIGN5PScxOS41JyByPScxLjknIGZpbGw9JyMyMmQzZWUnLz48L3N2Zz4=">
+<title>X-Watch · 智能探测与运维洞察</title>
+<script>/* 与主界面共用主题偏好：绘制前恢复，避免闪烁（默认深色，light 时显式切换） */try{const t=localStorage.getItem('xs_theme');if(t==='light')document.documentElement.dataset.theme='light';else if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<style>
+:root{--primary:#22a7e0;--border:rgba(64,158,255,.45);--text:#dbe7fb;--muted:#8fa0b8;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--text);font-size:13px;
+  display:flex;align-items:center;justify-content:center;min-height:100vh;position:relative;overflow:hidden;
+  background:#04070f}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(59,130,246,.28), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 90% 110%, rgba(34,211,238,.12), transparent 60%),
+    linear-gradient(180deg,#04070f,#0a1020 55%,#04070f)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.4;
+  background-image:linear-gradient(rgba(64,158,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(64,158,255,.05) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 120% 70% at 50% 0%,#000 22%,transparent 85%);
+  -webkit-mask-image:radial-gradient(ellipse 120% 70% at 50% 0%,#000 22%,transparent 85%)}
+.card{position:relative;z-index:1;background:rgba(16,32,64,.55);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:38px 44px;width:460px;max-width:calc(100vw - 32px);box-shadow:0 24px 70px rgba(4,10,25,.6),inset 0 0 40px rgba(30,90,200,.10)}
+.author{margin-top:16px;text-align:center;font-size:11px;color:#64788f;letter-spacing:.3px}
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:8px}
+.appicon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;
+  background:linear-gradient(135deg,#5b6cf0,#3b82f6);box-shadow:0 6px 18px rgba(70,100,240,.45)}
+.appicon svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand b{font-size:21px;font-weight:800;color:#eaf4ff;letter-spacing:.02em;line-height:1}
+.sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px;line-height:1.6}
+label{display:block;font-size:11.5px;color:var(--muted);margin:12px 0 5px}
+input{width:100%;border:1.5px solid rgba(64,158,255,.4);border-radius:10px;padding:10px 13px;font-size:14px;background:rgba(8,16,32,.7);color:var(--text);transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#55688a}
+input:hover{border-color:rgba(64,158,255,.6)}
+input:focus{outline:none;border-color:#22d3ee;background:rgba(8,16,32,.85);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+input:disabled{opacity:.55;cursor:not-allowed}
+button{width:100%;margin-top:20px;background:linear-gradient(100deg,#2f6ef0,#3b82f6);border:none;color:#fff;border-radius:10px;padding:11px;font-size:14px;font-weight:700;letter-spacing:.25em;text-indent:.25em;cursor:pointer;box-shadow:0 6px 20px rgba(47,110,240,.45);transition:.18s}
+button:hover{filter:brightness(1.1);box-shadow:0 8px 26px rgba(59,130,246,.55)}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+button:disabled:hover{filter:none;box-shadow:none}
+.err{background:rgba(239,68,68,.15);color:var(--bad);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:7px 10px;font-size:12px;margin-bottom:4px;display:none}
+.notice{background:rgba(59,130,246,.12);color:#9dcbff;border:1px solid rgba(59,130,246,.32);border-radius:8px;padding:7px 10px;font-size:12px;margin-bottom:4px;display:none;line-height:1.55}
+/* ===== 登录安全：验证码 ===== */
+.capbox{display:none}
+.caphint{color:var(--muted);font-weight:400;margin-left:6px}
+.caprow{display:flex;align-items:center;gap:8px}
+.caprow input{flex:1;min-width:0}
+.capimg{width:150px;height:48px;flex:none;border:1px solid var(--border);border-radius:8px;background:#eef3fb;cursor:pointer;object-fit:cover}
+.capbtn{width:auto;flex:none;margin:0;padding:10px 11px;font-size:12px;font-weight:600;letter-spacing:0;text-indent:0;border-radius:8px;background:rgba(64,158,255,.18);border:1px solid var(--border);color:var(--text);box-shadow:none}
+.capbtn:hover{filter:brightness(1.15);box-shadow:none}
+/* ===== 亮色回退（跟随主界面偏好） ===== */
+html[data-theme="light"]{--border:#e5eaf2;--text:#1c2b3a;--muted:#7c8ba1;--bad:#ef4444}
+html[data-theme="light"] body{background:linear-gradient(135deg,#eef2fb 0%,#f5f7fb 45%,#f2eefb 100%)}
+html[data-theme="light"] body::before{background:linear-gradient(135deg,#eef2fb 0%,#f5f7fb 45%,#f2eefb 100%)}
+html[data-theme="light"] body::after{opacity:0}
+html[data-theme="light"] .card{background:rgba(255,255,255,.94);box-shadow:0 16px 48px rgba(15,23,42,.10)}
+html[data-theme="light"] .appicon{background:linear-gradient(135deg,#4f63e8,#2f7df6);box-shadow:0 6px 18px rgba(47,99,232,.35)}
+html[data-theme="light"] .brand b{color:#0f2740}
+html[data-theme="light"] input{background:#fbfcfe;border-color:#b9c6dc}
+html[data-theme="light"] input:hover{border-color:#9fb0cc}
+html[data-theme="light"] input:focus{background:#fff;box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+html[data-theme="light"] .err{background:#fdeaea;border-color:#f0caca}
+html[data-theme="light"] .notice{background:#eaf2ff;border-color:#c9ddf8;color:#20578f}
+html[data-theme="light"] .capbtn{background:#f1f5fc;border-color:#b9c6dc;color:#1c2b3a}
+html[data-theme="light"] .author{color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><span class="appicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6" opacity=".55"/><path d="M12 12V3a9 9 0 0 1 9 9z" fill="#fff" fill-opacity=".25" stroke="none"/><path d="M12 12V3"/><circle cx="8" cy="14.6" r="1.4" fill="#fff" stroke="none"/></svg></span><b>X-Watch</b></div>
+  <div class="sub">X-Watch · 请登录以管理主控</div>
+  <div class="err" id="err"></div>
+  <div class="notice" id="notice"></div>
+  <form onsubmit="return doLogin(event)">
+    <label>用户名</label><input id="u" autocomplete="username" autofocus>
+    <label>密码</label><input id="p" type="password" autocomplete="current-password">
+    <div class="capbox" id="capBox">
+      <label>验证码<span class="caphint">连续登录失败，请先完成验证</span></label>
+      <div class="caprow">
+        <input id="cap" autocomplete="off" maxlength="6" placeholder="请输入图中字符">
+        <img class="capimg" id="capImg" alt="验证码" title="点击换一张">
+        <button type="button" class="capbtn" id="capRefresh">换一张</button>
+      </div>
+    </div>
+    <button type="submit" id="loginBtn">登 录</button>
+  </form>
+  <div class="author">X-Watch · © xianrennet@qq.com · <span id="loginVer">v{{VERSION}}</span></div>
+</div>
+<script>
+/* 登录安全状态：由 /api/v1/login-state 按来源 IP 返回，服务端强制校验，前端只负责展示 */
+let loginState = {captcha_required:false,banned:false,locked:false,ban_seconds:0};
+let capId = '', banLeft = 0, banTimer = null;
+const $ = id => document.getElementById(id);
+
+function showErr(msg){ const e=$('err'); e.textContent=msg||''; e.style.display=msg?'block':'none'; }
+function showNotice(msg){ const e=$('notice'); e.textContent=msg||''; e.style.display=msg?'block':'none'; }
+function banText(sec){ return sec>=60 ? Math.ceil(sec/60)+' 分钟' : Math.max(1,sec)+' 秒'; }
+
+function setFormDisabled(v){
+  ['u','p','cap'].forEach(id=>{ const el=$(id); if(el) el.disabled=v; });
+  const btn=$('loginBtn'); if(btn && v) btn.disabled=true;
+}
+/* 需要验证码且未填写时，登录按钮不可提交：必须验证通过才允许提交 */
+function updateSubmit(){
+  const needCap = loginState.captcha_required && !loginState.banned && !loginState.locked;
+  const ok = !loginState.locked && !loginState.banned &&
+             (!needCap || (capId && $('cap').value.trim()));
+  $('loginBtn').disabled = !ok;
+}
+function stopBanTimer(){ if(banTimer){ clearInterval(banTimer); banTimer=null; } }
+function startBanTimer(sec){
+  stopBanTimer(); banLeft=sec;
+  banTimer=setInterval(()=>{
+    banLeft--;
+    if(banLeft<=0){ stopBanTimer(); refreshState(); return; }
+    showNotice('登录失败次数过多，该 IP 已被临时封禁，请在 '+banText(banLeft)+' 后自动解封。');
+  },1000);
+}
+async function loadCaptcha(){
+  capId=''; $('cap').value=''; updateSubmit();
+  try{
+    const r=await fetch('/api/v1/captcha',{cache:'no-store'});
+    const j=await r.json();
+    capId=j.id||''; $('capImg').src=j.image||'';
+  }catch(e){ showErr('验证码加载失败，请点击「换一张」重试'); }
+  updateSubmit();
+}
+function applyState(){
+  const box=$('capBox');
+  if(loginState.locked){
+    stopBanTimer(); box.style.display='none'; setFormDisabled(true);
+    showNotice('全站已锁定：连续登录失败次数过多。请管理员手动删除程序目录下的 lock 文件后重试。');
+    updateSubmit(); return;
+  }
+  if(loginState.banned){
+    box.style.display='none'; setFormDisabled(true);
+    showNotice('登录失败次数过多，该 IP 已被临时封禁，请在 '+banText(loginState.ban_seconds)+' 后自动解封。');
+    startBanTimer(loginState.ban_seconds); updateSubmit(); return;
+  }
+  stopBanTimer(); setFormDisabled(false);
+  if(loginState.captcha_required){
+    box.style.display='block';
+    showNotice('连续登录失败，请先输入验证码，验证通过后才可提交登录。');
+    loadCaptcha();
+  }else{
+    box.style.display='none'; capId=''; $('cap').value=''; showNotice('');
+  }
+  updateSubmit();
+}
+async function refreshState(){
+  try{
+    const r=await fetch('/api/v1/login-state',{cache:'no-store'});
+    if(!r.ok) return;
+    loginState=await r.json(); applyState();
+  }catch(e){ /* 网络异常时保持当前状态，登录请求仍由服务端判定 */ }
+}
+async function doLogin(e){
+  e.preventDefault();
+  if($('loginBtn').disabled) return false;
+  showErr(''); $('loginBtn').disabled=true;
+  try{
+    const r=await fetch('/api/v1/login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:$('u').value.trim(),password:$('p').value,
+        captcha_id:capId,captcha_code:$('cap').value.trim()})});
+    const j=await r.json();
+    if(r.ok){ location.href='/overview.html'; return false; }
+    showErr(j.error||'登录失败');
+    if(j.state) loginState=j.state;
+    $('cap').value=''; capId='';
+    applyState();
+  }catch(err){ showErr('网络错误'); }
+  finally{ updateSubmit(); }
+  return false;
+}
+$('cap').addEventListener('input',updateSubmit);
+$('capImg').addEventListener('click',loadCaptcha);
+$('capRefresh').addEventListener('click',loadCaptcha);
+refreshState();
+/* 版本号由主控在输出页面时注入；若直接以本地文件方式打开则隐藏占位符 */
+(function(){const v=$('loginVer');
+  if(v && v.textContent.indexOf('{{')>=0){ v.textContent=''; const p=v.parentNode; if(p && /\s·\s*$/.test(p.textContent)) p.textContent=p.textContent.replace(/\s·\s*$/,''); }
+})();
+</script>
+</body>
+</html>

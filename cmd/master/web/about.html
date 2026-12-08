@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Watch · 智能探测与运维洞察</title>
+<script>/* 主题预应用：默认深色；light 时显式切换，避免闪烁 */try{const t=localStorage.getItem('xs_theme');if(t==='light')document.documentElement.dataset.theme='light';else if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<script>window.XW_VERSION='{{VERSION}}';</script>
+<link rel="stylesheet" href="/common.css">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGNpcmNsZSBjeD0nMTYnIGN5PScxNicgcj0nMTUnIGZpbGw9JyMwYjE1MjYnLz48Y2lyY2xlIGN4PScxNicgY3k9JzE2JyByPScxMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuNicvPjxjaXJjbGUgY3g9JzE2JyBjeT0nMTYnIHI9JzYuMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjJkM2VlJyBzdHJva2Utd2lkdGg9JzEuMScgb3BhY2l0eT0nLjYnLz48cGF0aCBkPSdNMTYgMTZWNGExMiAxMiAwIDAgMSAxMiAxMnonIGZpbGw9JyMyMmQzZWUnIGZpbGwtb3BhY2l0eT0nLjIyJy8+PGxpbmUgeDE9JzE2JyB5MT0nMTYnIHgyPScxNicgeTI9JzQnIHN0cm9rZT0nIzIyZDNlZScgc3Ryb2tlLXdpZHRoPScxLjYnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzEwLjUnIGN5PScxOS41JyByPScxLjknIGZpbGw9JyMyMmQzZWUnLz48L3N2Zz4=">
+</head>
+<body data-page="about">
+<header><div class="hwrap">
+  <div class="brand" onclick="goDash()" title="返回监控总览" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goDash()}"><span class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6" opacity=".55"/><path d="M12 12V3a9 9 0 0 1 9 9z" fill="var(--cyan,#22d3ee)" fill-opacity=".2" stroke="none"/><path d="M12 12V3"/><circle cx="8" cy="14.6" r="1.4" fill="var(--cyan,#22d3ee)" stroke="none"/></svg></span><span class="brand-txt"><b>X-Watch</b><small>智能探测 · 运维洞察</small></span></div>
+  <nav id="nav">
+    <a href="/overview.html" data-page="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="1.5"/></svg>监控总览</a>
+    <a href="/agents.html" data-page="agents"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="7" rx="2"/><rect x="2.5" y="13" width="19" height="7" rx="2"/><circle cx="6.5" cy="7.5" r="1.3"/><circle cx="6.5" cy="16.5" r="1.3"/></svg>节点状态</a>
+    <a href="/tasks.html" data-page="tasks"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7H21"/></svg>拨测任务</a>
+    <a href="/incidents.html" data-page="incidents"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><line x1="12" y1="10" x2="12" y2="14.5"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg>故障事件</a>
+    <a href="/alerts.html" data-page="alerts"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.2 2 6.2H4S6 14 6 9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>告警记录</a>
+    <a href="/screen.html" data-page="screen"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="14" rx="1.5"/><path d="M8 21h8M12 17.5V21"/><path d="M4 13l4-4 3 3 4-5 5 6"/></svg>大屏展示</a>
+    <a href="/logs.html" data-page="logs"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>系统日志</a>
+    <a href="/settings.html" data-page="settings"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg>监控设置</a>
+    <a href="/about.html" data-page="about" class="active" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 2l8 3.5v6c0 5-3.4 9.3-8 10.5C7.4 20.8 4 16.5 4 11.5v-6L12 2z"/><path d="M8.5 12l2.5 2.6 4.5-5"/></svg>关于系统</a>
+  </nav>
+  <span class="muted mono" id="clock"></span>
+  <button class="btn sm themebtn" id="themeBtn" onclick="toggleTheme()" title="切换到夜间模式" aria-label="切换日间/夜间模式">
+    <svg id="icMoon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg id="icSun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></svg>
+  </button>
+  <button class="btn sm" onclick="logout()">退出</button>
+</div></header>
+
+<main>
+  <!-- 版本更新：置于关于页最上方，进入页面即加载一次更新状态 -->
+  <div class="card upd-card">
+    <div class="upd-hd">
+      <div class="upd-title"><b>版本更新</b><span class="upd-cur" id="updCur">当前版本 v{{VERSION}}</span></div>
+      <div class="upd-hd-r">
+        <span class="upd-inline" id="updInline"></span>
+        <button class="btn sm upd-check" id="updCheckBtn" onclick="checkUpdate()">检查更新</button>
+        <span class="upd-time" id="updTime">检查中…</span>
+      </div>
+    </div>
+    <div class="upd-box" id="updInfo" style="display:none"></div>
+  </div>
+
+  <!-- 关于本系统（原「关于本系统」与「程序简介」整合，信息去重） -->
+  <div class="card">
+    <h2>关于本系统 <span class="muted" style="font-size:11px;font-weight:400"><span class="js-ver"></span> · xianrennet@qq.com</span></h2>
+    <p class="lic-lead">X-Watch 是分布式网络质量拨测监控系统，采用「主控 + 多节点」架构：主控调度任务、汇聚结果、判定故障并告警，节点执行 ICMP / TCP / HTTP(S) / DNS 拨测上报。Go 单文件静态编译，Web 界面与各平台 Agent 内置，数据存于 SQLite，拷贝目录即可部署迁移。内置时间同步与服务端仲裁，并可选 Prometheus remote write，适合单机试用与多节点长期值守。</p>
+    <div class="lic-feat">
+      <div class="it"><h4>多协议拨测 · 双栈 IPv6</h4><p>覆盖 ICMP / TCP / HTTP(S) / DNS，按 IPv4 / IPv6 区分任务；解析、执行到 MTR 与图表均按地址族处理，互拨自动匹配双栈节点。</p></div>
+      <div class="it"><h4>部署与接入</h4><p>一键安装脚本自动识别系统与架构并配置开机自启，节点 ID 固定生成、重装不变；支持互拨、批量设置、远程升级与令牌加密接入，NAT 内网环境也可部署。</p></div>
+      <div class="it"><h4>判定与告警</h4><p>时延、丢包与 SSL 剩余天数阈值可设，支持任务级覆盖；连续失败 / 成功次数抑制抖动误报，Ping 故障附双向 MTR，告警可分发至企微、钉钉、飞书与邮件。</p></div>
+      <div class="it"><h4>可视化与运维</h4><p>提供时延 / 丢包趋势大图与节点对比曲线，故障和告警全程留痕可回溯；CPU、内存、负载、温度、磁盘与网卡流量逐项展示，支持自动刷新、统一时钟与昼夜主题。</p></div>
+      <div class="it"><h4>IP 归属地</h4><p>本地 ip2region 离线归属地库（覆盖 IPv4 与 IPv6），手动放入主控 data 目录即可启用，查询不访问外网；归属地随节点与图表展示，可替换自有 xdb 文件，查询全程不泄露探测目标。</p></div>
+      <div class="it"><h4>数据安全</h4><p>数据集中存于 SQLite 单文件，拷贝目录即可备份迁移；管理密码与接入令牌加密落盘、界面默认遮蔽，令牌传输走 HMAC 挑战应答，节点主动轮询无需入站端口。</p></div>
+    </div>
+  </div>
+
+  <!-- 系统信息：主控本机 + 最近 12 小时资源监控（含带宽） -->
+  <div class="card" id="hostCard">
+    <div class="host-head">
+      <h2>系统信息 <span class="muted">本机资源与带宽 · 最近 12 小时 · 每分钟采样</span></h2>
+      <div class="host-head-r">
+        <button class="btn sm" onclick="loadHostInfo(true)" title="重新读取本机资源数据">刷新</button>
+        <span class="muted mono" id="hostUpdated">更新于 —</span>
+      </div>
+    </div>
+    <div class="host-kv" id="hostKV"><span class="muted">正在读取…</span></div>
+    <div class="host-metrics" id="hostMetrics"></div>
+    <div class="host-charts">
+      <div class="hc-box">
+        <div class="hc-hd"><span class="hc-name">CPU 使用率</span><b class="hc-val" id="hdCpu">—</b></div>
+        <div class="hc-canvas" id="chartCpu"></div>
+      </div>
+      <div class="hc-box">
+        <div class="hc-hd"><span class="hc-name">内存 使用率</span><b class="hc-val" id="hdMem">—</b></div>
+        <div class="hc-canvas" id="chartMem"></div>
+      </div>
+      <div class="hc-box">
+        <div class="hc-hd"><span class="hc-name">带宽 (Mbps)</span>
+          <span class="hc-right"><b class="hc-val" id="hdBw">— / —</b><span class="hc-leg" id="legBw"></span></span>
+        </div>
+        <div class="hc-canvas" id="chartBw"></div>
+      </div>
+    </div>
+    <div class="host-stats" id="hostStats"></div>
+  </div>
+
+  <!-- 技术支持 -->
+  <div class="card">
+    <h2>技术支持</h2>
+    <p class="muted" style="font-size:12px;line-height:1.9">部署与配置、故障排查与功能建议，欢迎直接联系：</p>
+    <div class="lic-contact">
+      <span class="muted">邮箱</span>
+      <code class="mono">xianrennet@qq.com</code>
+      <button class="btn sm" onclick="copyText('xianrennet@qq.com')">复制</button>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">X-Watch · © xianrennet@qq.com · <span id="footVer" class="js-ver"></span></footer>
+
+<div class="gtip" id="gtip"></div>
+<div class="hpop" id="hpop"></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+<script>
+/* ---------- 系统信息：紧凑型资源面板（虚线键值表 + 三条指标条 + 三张趋势图） ---------- */
+const HC={cpu:'#22b8d6',mem:'#f59e0b',disk:'#a78bfa',rx:'#8b5cf6',tx:'#c084fc'};
+const HOST_WIN=12*3600*1000;
+function hEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function hBytes(n){
+  n=Number(n)||0; if(n<=0) return '—';
+  const u=['B','KB','MB','GB','TB']; let i=0;
+  while(n>=1024&&i<u.length-1){n/=1024;i++;}
+  return (i?n.toFixed(1):String(Math.round(n)))+' '+u[i];
+}
+function hUptime(sec){
+  sec=Number(sec)||0;
+  const d=Math.floor(sec/86400),hh=Math.floor(sec%86400/3600),mm=Math.floor(sec%3600/60);
+  return (d?d+' 天 ':'')+hh+' 小时 '+mm+' 分';
+}
+function hRate(bps){ /* 入参为字节/秒，展示为 bit/s */
+  const bits=(Number(bps)||0)*8;
+  if(bits>=1e9) return (bits/1e9).toFixed(2)+' Gbps';
+  if(bits>=1e6) return (bits/1e6).toFixed(2)+' Mbps';
+  if(bits>=1e3) return (bits/1e3).toFixed(1)+' Kbps';
+  return Math.max(0,Math.round(bits))+' bps';
+}
+function hPct(v){ return (Number(v)||0).toFixed(1)+'%'; }
+function hMbps(bps){ return ((Number(bps)||0)*8/1e6).toFixed(1); }
+function hKV(k,v){
+  v=(v===undefined||v===null||v==='')?'—':String(v);
+  return '<div><span class="k">'+hEsc(k)+'</span><span class="v" title="'+hEsc(v)+'">'+hEsc(v)+'</span></div>';
+}
+function hMetric(label,pct,color){
+  const p=Math.max(0,Math.min(100,Number(pct)||0));
+  return '<div class="host-metric"><span class="hm-lb">'+hEsc(label)+'</span>'+
+    '<div class="hm-bar"><i style="width:'+p.toFixed(1)+'%;background:'+color+'"></i></div>'+
+    '<b class="hm-v">'+hPct(p)+'</b></div>';
+}
+function hAxis(mbps){
+  const m=Math.max(1,Number(mbps)||0), e=Math.pow(10,Math.floor(Math.log10(m)));
+  for(const f of [1,2,5,10]) if(m<=f*e) return f*e;
+  return 10*e;
+}
+function hDrawTrend(box, pts, series, yLabels){
+  if(!pts||!pts.length){ box.innerHTML='<div class="muted hc-empty">暂无历史采样，主控启动 1 分钟后开始记录。</div>'; return; }
+  const w=1000,ht=150,top=4,bottom=4, ph=ht-top-bottom;
+  const t1=Date.now(), t0=t1-HOST_WIN;
+  const xOf=ts=>Math.max(0,Math.min(1,(Number(ts)-t0)/HOST_WIN))*w;
+  const yOf=v=>top+ph-(Math.max(0,Math.min(100,Number(v)||0))/100)*ph;
+  let grid='';
+  for(let i=0;i<=2;i++){
+    const y=(top+i*ph/2).toFixed(1);
+    grid+='<line x1="0" y1="'+y+'" x2="'+w+'" y2="'+y+'" stroke="var(--hcgrid)" stroke-width="1"/>';
+  }
+  let lines='';
+  for(const [key,color] of series){
+    let d='';
+    for(let i=0;i<pts.length;i++) d+=(i?'L':'M')+xOf(pts[i].ts).toFixed(1)+' '+yOf(pts[i][key]).toFixed(1)+' ';
+    lines+='<path d="'+d.trim()+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(pts.length===1) lines+='<circle cx="'+xOf(pts[0].ts).toFixed(1)+'" cy="'+yOf(pts[0][key]).toFixed(1)+'" r="3" fill="'+color+'"/>';
+  }
+  box.innerHTML='<div class="hc-plot">'+
+    '<div class="hc-y">'+yLabels.map(l=>'<span>'+hEsc(l)+'</span>').join('')+'</div>'+
+    '<svg class="hc-svg" viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" role="img" aria-label="趋势图">'+grid+lines+'</svg>'+
+    '<div class="hc-x"><span>-12h</span><span>现在</span></div></div>';
+}
+function hStats(pts,cur){
+  const arr=k=>(pts||[]).map(p=>Number(p[k])||0);
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  const max=a=>a.length?Math.max.apply(null,a):0;
+  const last=pts&&pts.length?pts[pts.length-1]:null;
+  const items=[
+    {n:'CPU',fmt:hPct,cur:last?last.cpu:cur.cpu_percent,vals:arr('cpu')},
+    {n:'内存',fmt:hPct,cur:last?last.mem:cur.mem_percent,vals:arr('mem')},
+    {n:'硬盘',fmt:hPct,cur:last?last.disk:cur.disk_percent,vals:arr('disk')},
+    {n:'入向带宽',fmt:hMbps,cur:last?last.net_rx:cur.net_rx_rate,vals:arr('net_rx'),unit:' Mbps'},
+    {n:'出向带宽',fmt:hMbps,cur:last?last.net_tx:cur.net_tx_rate,vals:arr('net_tx'),unit:' Mbps'}
+  ];
+  return items.map(it=>'<span class="host-stat">'+it.n+' 当前 <b>'+it.fmt(it.cur)+'</b> · 均值 <b>'+it.fmt(avg(it.vals))+'</b> · 峰值 <b>'+it.fmt(max(it.vals))+'</b>'+(it.unit||'')+'</span>').join('<i class="hs-sep">│</i>');
+}
+async function loadHostInfo(manual){
+  try{
+    const d=await api('/api/v1/host'), c=d.current||{}, pts=d.history||[];
+    const rx=Number(c.net_rx_rate)||0, tx=Number(c.net_tx_rate)||0;
+    $('hostUpdated').textContent='更新于 '+(c.updated_at?String(c.updated_at).slice(11,19):'—');
+    $('hostKV').innerHTML=
+      hKV('主机名',c.hostname)+hKV('内核',c.kernel)+hKV('操作系统',c.os)+hKV('架构',c.arch)+
+      hKV('Go 版本',c.go_version)+hKV('CPU 核数',c.cpu_cores?String(c.cpu_cores)+' 核':'')+
+      hKV('主控运行',c.master_uptime_sec?hUptime(c.master_uptime_sec):'')+
+      hKV('系统运行',c.uptime_sec?hUptime(c.uptime_sec):'')+
+      hKV('1 分钟负载',c.load)+hKV('内存用量',hBytes(c.mem_used)+' / '+hBytes(c.mem_total))+
+      hKV('硬盘可用',hBytes(Math.max(0,Number(c.disk_total)-Number(c.disk_used)))+' / '+hBytes(c.disk_total))+
+      hKV('网卡速率',c.net_link_bps?hRate(c.net_link_bps/8):'按峰值归一化')+
+      hKV('CPU 型号',c.cpu_model)+hKV('部署形态','单文件 · 纯 Go')+
+      hKV('数据目录','data/')+hKV('日志位置','data/x-watch.db · 系统日志页');
+    $('hostMetrics').innerHTML=
+      hMetric('CPU',c.cpu_percent,HC.cpu)+hMetric('内存',c.mem_percent,HC.mem)+hMetric('硬盘',c.disk_percent,HC.disk);
+    $('hdCpu').textContent=hPct(c.cpu_percent);
+    $('hdMem').textContent=hPct(c.mem_percent);
+    $('hdBw').textContent=hMbps(rx)+' / '+hMbps(tx);
+    $('legBw').innerHTML='<span><i style="background:'+HC.rx+'"></i>入</span><span><i style="background:'+HC.tx+'"></i>出</span>';
+    let peak=Math.max(rx,tx);
+    for(const p of pts) peak=Math.max(peak,Number(p.net_rx)||0,Number(p.net_tx)||0);
+    const axis=hAxis(peak*8/1e6);
+    const cpts=pts.map(p=>({ts:p.ts,cpu:p.cpu,mem:p.mem,
+      rx:(Number(p.net_rx)||0)*8/1e6/axis*100,tx:(Number(p.net_tx)||0)*8/1e6/axis*100}));
+    const pctLbl=['100%','50%','0%'], bwLbl=[String(axis),String(axis/2),'0.0'];
+    hDrawTrend($('chartCpu'),cpts,[['cpu',HC.cpu]],pctLbl);
+    hDrawTrend($('chartMem'),cpts,[['mem',HC.mem]],pctLbl);
+    hDrawTrend($('chartBw'),cpts,[['rx',HC.rx],['tx',HC.tx]],bwLbl);
+    $('hostStats').innerHTML=hStats(pts,c);
+    if(manual) toast('已刷新本机资源数据');
+  }catch(e){
+    const msg='<div class="muted hc-empty">系统信息加载失败：'+hEsc(e.message)+'</div>';
+    $('chartCpu').innerHTML=msg; $('chartMem').innerHTML=msg; $('chartBw').innerHTML=msg;
+  }
+}
+loadHostInfo();
+setInterval(()=>loadHostInfo(),60000);
+</script>
+</body>
+</html>
