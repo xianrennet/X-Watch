@@ -1,0 +1,31 @@
+services:
+  master:
+    build: .
+    container_name: x-watch-master
+    restart: unless-stopped
+    ports:
+      - "18080:18080"
+      # 如需从 IPv6 访问，取消下一行注释，并在 Docker daemon.json 中启用 IPv6：
+      # - "[::]:18080:18080"
+    environment:
+      - XWATCH_TOKEN=${XWATCH_TOKEN:-change-me-to-a-secret-token}
+    volumes:
+      - ./data:/data
+    command: ["-addr", ":18080", "-data", "/data", "-token", "${XWATCH_TOKEN:-change-me-to-a-secret-token}"]
+
+  # 可选：在同一台机器上跑一个本地拨测 Agent（用于快速体验）
+  agent:
+    build: .
+    container_name: x-watch-agent
+    restart: unless-stopped
+    depends_on:
+      - master
+    network_mode: host
+    pid: host
+    cap_add:
+      - NET_RAW
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        apk add --no-cache mtr >/dev/null 2>&1 || true
+        exec x-watch-agent -master http://127.0.0.1:18080 -token "${XWATCH_TOKEN:-change-me-to-a-secret-token}" -name local-node -idfile /tmp/agent.id

@@ -1,0 +1,21 @@
+# X-Watch Agent 配置文件（程序所在目录默认读取 x-watch-agent.yaml）
+# 说明：
+#   - 命令行显式参数优先于本文件；未显式传入时使用这里的缺省值。
+#   - token 可填明文或 ENC[...] 密文，推荐从主控设置页复制安装命令里的密文。
+#   - log_file 留空表示日志输出到 stdout，不写文件；路径相对程序目录。
+
+master: ""
+token: ""
+name: ""
+advertise_ip: ""
+idfile: "agent.id"
+poll: 5
+ws: true
+
+# 日志：debug / info / warn / error
+log_level: "info"
+log_file: ""
+log_max_size: 100
+log_max_backups: 3
+log_max_age: 28
+log_compress: true
